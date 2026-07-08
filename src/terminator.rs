@@ -983,8 +983,8 @@ impl CallBr {
             result: Name::name_or_num(unsafe { get_value_name(term) }, &mut func_ctx.ctr),
             return_label: func_ctx
                 .bb_names
-                .get(unsafe { &LLVMGetNormalDest(term) })
-                .expect("Failed to find invoke return destination in map")
+                .get(unsafe { &LLVMGetSuccessor(term, 0) })
+                .expect("Failed to find callbr return destination in map")
                 .clone(),
             other_labels: (),
             function_attributes: callinfo.function_attributes,
